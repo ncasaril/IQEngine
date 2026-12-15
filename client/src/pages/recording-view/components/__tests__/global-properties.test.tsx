@@ -7,7 +7,6 @@ import { useAllProviders, AllProviders } from '@/mocks/setup-tests';
 import { GlobalProperties } from '../global-properties';
 import { SpectrogramContextProvider } from '../../hooks/use-spectrogram-context';
 import nock from 'nock';
-import { act } from 'react-dom/test-utils';
 
 describe('GlobalProperties component', () => {
   const { getValidMetadata, wrapper: Wrapper } = useAllProviders();
@@ -40,17 +39,14 @@ describe('GlobalProperties component', () => {
       ),
     });
 
-    waitFor(() => expect(screen.findByTestId('core:datatype').value).toBe('datatype test'));
-    waitFor(() => expect(screen.findByTestId('core:version').value).toBe('version test'));
-    waitFor(() => expect(screen.findByTestId('core:offset').value).toBe('0'));
-    waitFor(() => expect(screen.findByTestId('core:sample_rate').value).toBe('1'));
-    waitFor(() =>
-      expect(screen.getByTestId('core:description').value).toBe(
-        'lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-      )
+    expect(await screen.findByTestId('core:datatype')).toHaveValue('cf32_le');
+    expect(screen.getByTestId('core:version')).toHaveValue('0.0.2');
+    expect(screen.getByTestId('core:sample_rate')).toHaveValue(String(metadata.global['core:sample_rate']));
+    expect(screen.getByTestId('core:description')).toHaveValue('');
+    expect(screen.getByTestId('traceability:sample_length')).toHaveValue(
+      String(metadata.global['traceability:sample_length'])
     );
-    waitFor(() => expect(screen.findByTestId(/"type": "traceability test"/)));
-    waitFor(() => expect(screen.findByTestId('traceability:sample_length').value).toBe('100'));
+    expect((screen.getByTestId('traceability:origin') as HTMLTextAreaElement).value).toContain('"type": "api"');
   });
   test('setMeta is fired on value change', async () => {
     const metadata = getValidMetadata();
@@ -72,9 +68,7 @@ describe('GlobalProperties component', () => {
       ),
     });
     const datatype = await screen.findByTestId('core:datatype');
-    act(() => {
-      userEvent.type(datatype, 'test1');
-    });
-    waitFor(() => expect(datatype.value).toBe('datatype test1'));
+    await userEvent.type(datatype, 'test1');
+    await waitFor(() => expect(screen.getByTestId('core:datatype')).toHaveValue('cf32_letest1'));
   });
 });

@@ -45,7 +45,7 @@
     "@uiw/codemirror-extensions-langs": "4.23.0",
     "@uiw/codemirror-theme-vscode": "4.23.0",
     "@uiw/react-codemirror": "4.23.0",
-    "@vitejs/plugin-react": "4.3.1",
+    "@vitejs/plugin-react": "5.2.0",
     "axios": "1.7.7",
     "bootswatch": "5.3.3",
     "browser-fs-access": "0.35.0",
@@ -75,9 +75,9 @@
     "tailwindcss": "3.4.10",
     "typescript": "5.5.4",
     "usehooks-ts": "^2.9.1",
-    "vite": "5.4.11",
+    "vite": "7.3.8",
     "vite-plugin-env-compatible": "2.0.1",
-    "vite-plugin-svgr": "4.2.0",
+    "vite-plugin-svgr": "4.5.0",
     "vite-tsconfig-paths": "4.3.2",
     "web-vitals": "4.2.3"
   },
@@ -91,7 +91,7 @@
     "jsdom": "^25.0.0",
     "nock": "^13.5.5",
     "prettier": "^3.3.3",
-    "vitest": "^2.0.5",
+    "vitest": "^3.2.4",
     "vitest-canvas-mock": "^0.3.3"
   }
 }
